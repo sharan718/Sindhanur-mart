@@ -36,7 +36,7 @@ class CartProvider extends ChangeNotifier {
     }
 
     _shopId = product.shopId;
-    _shopName = shopName;
+    _shopName = shopName ?? _shopName;
 
     final existingIndex =
         _items.indexWhere((item) => item.product.productId == product.productId);

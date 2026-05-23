@@ -121,8 +121,8 @@ class AuthProvider extends ChangeNotifier {
     final data = <String, dynamic>{
       'name': name,
     };
-    if (email != null && email.isNotEmpty) data['email'] = email;
-    if (address != null && address.isNotEmpty) data['address'] = address;
+    if (email != null) data['email'] = email;
+    if (address != null) data['address'] = address;
 
     await _authService.updateUser(_currentUser!.uid, data);
     _currentUser = _currentUser!.copyWith(

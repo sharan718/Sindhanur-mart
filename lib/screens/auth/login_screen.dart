@@ -6,6 +6,7 @@ import 'package:sindhanur_mart/core/theme/app_theme.dart';
 import 'package:sindhanur_mart/core/utils/validators.dart';
 import 'package:sindhanur_mart/providers/auth_provider.dart';
 import 'package:sindhanur_mart/screens/auth/otp_screen.dart';
+import 'package:sindhanur_mart/screens/auth/role_redirect.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -38,6 +39,12 @@ class _LoginScreenState extends State<LoginScreen> {
         MaterialPageRoute(
           builder: (_) => OTPScreen(phoneNumber: _phoneController.text.trim()),
         ),
+      );
+    } else if (authProvider.isAuthenticated) {
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const RoleRedirect()),
+        (route) => false,
       );
     } else if (authProvider.state == AuthState.error) {
       ScaffoldMessenger.of(context).showSnackBar(
